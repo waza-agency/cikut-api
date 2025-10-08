@@ -1,16 +1,44 @@
 {
-  "name": "podio-express",
-  "version": "0.0.0",
+  "name": "recording-app",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node ./bin/www"
+    "start": "node ./bin/www",
+    "dev": "nodemon ./bin/www",
+    "migrate:make": "knex migrate:make --knexfile knexfile.js",
+    "migrate:latest": "knex migrate:latest --knexfile knexfile.js",
+    "migrate:rollback": "knex migrate:rollback --knexfile knexfile.js",
+    "migrate:status": "knex migrate:status --knexfile knexfile.js",
+    "migrate:up": "knex migrate:up --knexfile knexfile.js",
+    "migrate:down": "knex migrate:down --knexfile knexfile.js",
+    "seed:make": "knex seed:make --knexfile knexfile.js",
+    "seed:run": "knex seed:run --knexfile knexfile.js",
+    "db:setup": "npm run migrate:latest && npm run seed:run",
+    "db:reset": "npm run migrate:rollback && npm run migrate:latest && npm run seed:run",
+    "db:backup": "./scripts/backup-database.sh",
+    "test": "mocha --recursive test/**/*.test.js --exit",
+    "test:integration": "NODE_ENV=test mocha test/integration/*.test.js --exit --timeout 30000",
+    "test:coverage": "nyc npm test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "cookie-parser": "~1.4.4",
     "debug": "~2.6.9",
+    "dotenv": "^16.3.1",
     "express": "~4.16.1",
     "http-errors": "~1.6.3",
     "jade": "~1.11.0",
-    "morgan": "~1.9.1"
+    "knex": "^3.1.0",
+    "morgan": "~1.9.1",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "chai": "^4.3.10",
+    "eslint": "^8.55.0",
+    "mocha": "^10.2.0",
+    "nodemon": "^3.0.2",
+    "nyc": "^15.1.0"
   }
 }

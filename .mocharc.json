@@ -1,0 +1,7 @@
+{
+  "require": ["dotenv/config"],
+  "timeout": 30000,
+  "exit": true,
+  "recursive": true,
+  "spec": "test/**/*.test.js"
+}
